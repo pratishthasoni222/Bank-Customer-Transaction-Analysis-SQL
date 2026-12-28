@@ -1,0 +1,57 @@
+-- Project: Bank Customer Transaction Analysis
+-- Stored Procedures
+-- Database: bank_analysis
+
+USE bank_analysis;
+
+DELIMITER $$
+
+-- 1. High Value Transactions
+
+CREATE PROCEDURE Highvaluetransactions(
+    IN P_amount DECIMAL(15, 2)
+)
+BEGIN
+    SELECT customerID,
+           custlocation,
+           transactionamount_inr
+    FROM bank_transactions_raw
+    WHERE transactionamount_inr >= P_amount
+    ORDER BY transactionamount_inr DESC;
+END $$
+
+
+-- 2. Transaction Summary
+
+CREATE PROCEDURE Transaction_summary(
+    IN p_start_date DATE,
+    IN p_end_date DATE
+)
+BEGIN
+    SELECT COUNT(*) AS Total_transaction,
+           SUM(transactionamount_inr) AS total_amount,
+           AVG(transactionamount_inr) AS avg_amount,
+           MAX(transactionamount_inr) AS max_amount,
+           MIN(transactionamount_inr) AS min_amount
+    FROM bank_transactions_raw
+    WHERE STR_TO_DATE(TransactionDate, '%d/%m/%y')
+    BETWEEN p_start_date AND p_end_date;
+END $$
+
+
+-- 3. Transaction By Location
+
+CREATE PROCEDURE TransactionByLocation(
+    IN p_location VARCHAR(150)
+)
+BEGIN
+    SELECT transactionID,
+           customerID,
+           custlocation,
+           custgender,
+           transactionamount_inr
+    FROM bank_transactions_raw
+    WHERE custlocation = p_location;
+END $$
+
+DELIMITER ;
