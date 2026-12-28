@@ -11,3 +11,4 @@
    round(avg(`bank_transactions_raw`.`TransactionAmount_INR`),2) AS `avg_amount` 
    from `bank_transactions_raw` 
    group by `bank_transactions_raw`.`CustLocation`'
+
